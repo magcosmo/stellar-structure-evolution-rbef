@@ -1,0 +1,18 @@
+name: stellar-rbef
+channels:
+  - conda-forge
+dependencies:
+  - python>=3.10
+  - numpy>=2.0
+  - pandas>=2.0
+  - matplotlib>=3.8
+  - bokeh>=3.4
+  - h5py>=3.10
+  - jupyter>=1.0
+  - nbformat>=5.9
+  - nbconvert>=7.0
+  - pytest>=8.0
+  - pyyaml>=6.0
+  - pip
+  - pip:
+      - mesa-reader>=0.3

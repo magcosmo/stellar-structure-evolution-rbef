@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite the repository and the associated submitted manuscript."
+title: "Stellar evolution with MIST tracks and MESA simulations: reproducible analysis software"
+type: software
+version: 0.1.0
+authors:
+  - family-names: Garcia
+    given-names: Matheus Augusto
+  - family-names: Carvalho
+    given-names: I. V. B.
+  - family-names: Oliveira
+    given-names: P. L. L.
+  - family-names: Porto
+    given-names: C. V. J.
+  - family-names: Santos
+    given-names: C. C. S.
+  - family-names: Santos
+    given-names: M. S.
+  - family-names: Sousa
+    given-names: R. G.
+  - family-names: Souto
+    given-names: D. M.
+license: MIT
+abstract: "Research software supporting a didactic-computational stellar-evolution manuscript submitted to the Revista Brasileira de Ensino de Fisica."

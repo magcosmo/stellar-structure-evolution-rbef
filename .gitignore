@@ -1,0 +1,86 @@
+# Local-only project records and validation
+/LOCAL_NOTES.md
+/local_validation/
+
+# Complete MIST datasets (directory structure and .gitkeep files remain allowed)
+/data/mist/**/*.iso
+/data/mist/**/*.track.eep
+*.iso
+*.track.eep
+
+# Jupyter and Python caches
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments and local distributions
+.venv/
+venv/
+env/
+ENV/
+anaconda3/
+conda-bld/
+*.egg-info/
+build/
+dist/
+
+# LaTeX auxiliary files
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Temporary and editor files
+*~
+*.bak
+*.swp
+*.swo
+*.tmp
+*.temp
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Generated interactive views and unselected logs
+*.html
+profile*.data
+profiles.index
+pgstar.dat
+
+# Compiled MESA artifacts and accidental installations
+*.mod
+*.o
+*.a
+*.so
+*.dylib
+*.exe
+/mesa-installation/
+/MESA_DIR/
+/mesasdk/
+
+# Unapproved large archives and disk images
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.iso9660
+

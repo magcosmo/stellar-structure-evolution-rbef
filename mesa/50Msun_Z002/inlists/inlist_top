@@ -1,0 +1,25 @@
+&star_job
+  create_pre_main_sequence_model = .true.
+  pgstar_flag = .false.
+/ 
+
+&eos
+/ 
+
+&kap
+  Zbase = 0.02
+/ 
+
+&controls
+  initial_mass = 50  ! Já aumentando para 50 Msun
+  initial_z = 0.02
+  max_model_number = 1000
+  
+  ! VENTOS - adicionando apenas o essencial primeiro
+  hot_wind_scheme = 'Vink'
+  Vink_scaling_factor = 1.0  ! Valor padrão
+  
+  ! Condições de parada mais realistas
+  max_age = 1d7  ! 10 milhões de anos
+  varcontrol_target = 1d-3
+/

@@ -1,0 +1,49 @@
+&star_job
+  create_pre_main_sequence_model = .false.
+  pgstar_flag = .false.
+  set_initial_age = .true.
+  initial_age = 1d6
+/ 
+
+&eos
+/ 
+
+&kap
+  Zbase = 0.02
+/ 
+
+&controls
+  initial_mass = 50
+  initial_z = 0.02
+  
+  ! VENTOS AGGRESSIVOS para 50 Msun
+  hot_wind_scheme = 'Vink'
+  Vink_scaling_factor = 2.0
+  cool_wind_RGB_scheme = 'Dutch' 
+  cool_wind_AGB_scheme = 'Dutch'
+  Dutch_scaling_factor = 2.0
+  
+  ! Condições de parada - CORRIGIDAS
+  max_age = 1.0d7           ! Reduzido - 50 Msun vive ~6-8 milhões de anos
+  max_model_number = 100000
+  
+  ! REMOVA ou AJUSTE as condições de parada central
+  ! xa_central_lower_limit_species(1) = 'he4'
+  ! xa_central_lower_limit(1) = 1d-3
+  ! xa_central_lower_limit_species(2) = 'c12' 
+  ! xa_central_lower_limit(2) = 1d-3
+  
+  ! Controles de passo de tempo - CORRIGIDOS
+  varcontrol_target = 1d-2  ! Era "1" (muito alto!), agora 0.01
+  delta_lgL_H_limit = 0.5   ! Aumentado
+  delta_lgL_He_limit = 0.5  ! Aumentado
+  delta_lgL_z_limit = 0.5   ! Aumentado
+  
+  ! Mixing extra para estrelas massivas
+  overshoot_scheme(1) = 'exponential'
+  overshoot_zone_type(1) = 'any'
+  overshoot_zone_loc(1) = 'core'
+  overshoot_bdy_loc(1) = 'top'
+  overshoot_f(1) = 0.02
+  overshoot_f0(1) = 0.01
+/

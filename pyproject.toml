@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stellar-rbef"
+version = "0.1.0"
+description = "Reproducible stellar-evolution analyses associated with an RBEF manuscript"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "Matheus Augusto Garcia de Morais"}]
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.0",
+  "matplotlib>=3.8",
+  "bokeh>=3.4",
+  "mesa-reader>=0.3",
+  "h5py>=3.10",
+]
+
+[project.optional-dependencies]
+notebooks = ["jupyter>=1.0", "nbformat>=5.9", "nbconvert>=7.0"]
+test = ["pytest>=8.0", "PyYAML>=6.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
