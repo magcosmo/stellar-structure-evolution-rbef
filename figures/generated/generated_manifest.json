@@ -1,122 +1,30 @@
 {
-  "central_density_evolution.pdf": {
-    "bytes": 17161,
-    "sha256": "e6db5bee86e7e3081611df7bff8b7abb2a17961d71663007f5359c83017d816d"
-  },
-  "central_temperature_evolution.pdf": {
-    "bytes": 22540,
-    "sha256": "249efde597a0b1e4d9afbc7a1d542c0f01dcbf18e088560f28474e81b060a3e6"
-  },
-  "cno_cycle_energy_generation.pdf": {
-    "bytes": 17277,
-    "sha256": "f89f3b2b77486e1ce442c5b0bce884b5e49bfeff3bd00b462d61b13f53095989"
-  },
-  "convective_regions_high_mass.pdf": {
-    "bytes": 95205,
-    "sha256": "a83799baa65e041341e318ddebf5e19687ddf2ee80a5e5b1ee8b0bb6dc9c4975"
-  },
-  "convective_regions_low_intermediate_mass.pdf": {
-    "bytes": 111821,
-    "sha256": "07fa5e52df59ecfe7a9d5bf97e70f1b472199d73f6ae78b9e8be76994266128f"
-  },
-  "effective_temperature_evolution.pdf": {
-    "bytes": 17542,
-    "sha256": "690813c654b5008695acdec35acba22ed5f72001a920cf5f794de91943b2c671"
-  },
-  "highlighted_mass_loss_patterns.pdf": {
-    "bytes": 19559,
-    "sha256": "d7426fa715d6c9c9927e8f2bb0cbff2bf4e633f16b9cd339ffb9feb9b2af90e6"
-  },
-  "hr_diagram_high_mass_nonrotating.pdf": {
-    "bytes": 18318,
-    "sha256": "9739fd77e8b23dfdca410c20baf1611527868d01b846cda15853091c80b7ddc7"
-  },
-  "hr_diagram_high_mass_rotating.pdf": {
-    "bytes": 19313,
-    "sha256": "71c9808d45c93c3d68e0760b0c7d79b901c56ae93b4c08b76752a6f75f13789d"
-  },
-  "hr_diagram_low_mass_nonrotating.pdf": {
-    "bytes": 23666,
-    "sha256": "675024164bb5e15572f5baa48dc3dd2c0ed0034dc23db28254d0bc10ff2eac05"
-  },
-  "hr_diagram_low_mass_rotating.pdf": {
-    "bytes": 24225,
-    "sha256": "4c8f156aeecdf2023cb0169677e8d67e00ede1c3b7ea0673afd6fe748dcba6a0"
-  },
   "kippenhahn_diagram.pdf": {
-    "bytes": 151351,
-    "sha256": "07cf884241a0a42ace55df8183607cce905b433d2eb13c70bb506bdbb8b26690"
-  },
-  "mass_loss_rotation_metallicity_comparison.pdf": {
-    "bytes": 29358,
-    "sha256": "4e7eecc852763b1746bfd3586c73bb90a2d12e9381a6851232f6aff7d81c674e"
+    "bytes": 44064,
+    "sha256": "7a31f0784050d1a6a8b6ff652bf6481f7db730b9a78c88793462e086f40cba81"
   },
   "mesa_evolution_timeline_50msun.pdf": {
-    "bytes": 15468,
-    "sha256": "8fccf282c77e4b9a535cc1dc33c542eb0e3fae0065267dafdc44e5355e4f2688"
+    "bytes": 15983,
+    "sha256": "c9863ad034bdbe42302ef96aa47fd1ebd325bf9b89b4f5e1fd6c38fa3b3fd3d3"
   },
   "mesa_hr_diagram_50msun.pdf": {
-    "bytes": 13223,
-    "sha256": "46c81588c0a29cab369c39645c4260f781ec2ae86f1ffc772f0fca14e23cc098"
+    "bytes": 14090,
+    "sha256": "22b4a7962cfb0515d16e07cfa75ff991d7546fb07e51068f6942e9df4048d63f"
   },
   "mesa_luminosity_evolution_50msun.pdf": {
-    "bytes": 13347,
-    "sha256": "1e1bf7e2d667ac78fd4606d98517325ddf766ae8f757ec03c87115cd085b204a"
+    "bytes": 14310,
+    "sha256": "7063debf487b1fcab3f53a070b006ccf197324b8aa1e0b27ce2e2afc7d4e0b1d"
   },
   "mesa_mass_evolution_50msun.pdf": {
-    "bytes": 11874,
-    "sha256": "87bbad8c137537df765263d1978d89e47a13a71e57c7fef583a45f1faf8f7c42"
+    "bytes": 13023,
+    "sha256": "e839a903256c117f9b3213dd33b65087d02f997ddd8afaacd761de64fc51b4a5"
   },
   "mesa_radius_evolution_50msun.pdf": {
-    "bytes": 12188,
-    "sha256": "466c072da132be2c0d98eaa826e7109f8315a64e4dcf99fc0b7e2d6b580d8707"
+    "bytes": 12997,
+    "sha256": "dd9ce73ced253cb82312949e71839a4258586821e431fa6e16258936d26530c7"
   },
   "mesa_temperature_evolution_50msun.pdf": {
-    "bytes": 13241,
-    "sha256": "1186ea4c2d6ac3ca80e6759ae1942c7de81ab2791edb2775939ae2363ccc1574"
-  },
-  "mist_isochrones_feh_0.pdf": {
-    "bytes": 25057,
-    "sha256": "1ed4214191b12d52ddd49464cf03d79f245e1b5e1d4ef2e1a784d8693f033b9f"
-  },
-  "mist_isochrones_feh_minus_1.pdf": {
-    "bytes": 24336,
-    "sha256": "1c4106718948bb621e729a7802a9c6392bb1505b99a9c27321b6faa6b93a98a6"
-  },
-  "mist_isochrones_feh_minus_2.pdf": {
-    "bytes": 24406,
-    "sha256": "9a49404e34fc3975444514028d98a6c955643c96c3ee1963cf52f41a5d49ce53"
-  },
-  "mist_isochrones_feh_plus_0_5.pdf": {
-    "bytes": 26970,
-    "sha256": "2041895b235a8cc6e3fc5337e1972fa0ff00acd6bba31174ca1da3251b9f78c4"
-  },
-  "mist_isochrones_metallicity_4gyr.pdf": {
-    "bytes": 24819,
-    "sha256": "cf82e21dd83879d3766a3abe0bb3bddff301ea2b5606056108e8dca02d8e386f"
-  },
-  "mist_isochrones_selected_ages.pdf": {
-    "bytes": 25752,
-    "sha256": "c0b5fbda120d031fa6adcf42f30c92e069f418cf1caab4d0914faaec2224fbf1"
-  },
-  "proton_proton_energy_generation.pdf": {
-    "bytes": 17259,
-    "sha256": "a5245bbd26187e306c96e58b72485c971ca51b8f0c3f499222b5daca2915f954"
-  },
-  "stellar_mass_loss_rate.pdf": {
-    "bytes": 20062,
-    "sha256": "8ee3a9d46dccfae6c4c5020e73ddb08f71dd99b3c236b48ddfe020fa39be6853"
-  },
-  "stellar_radius_evolution.pdf": {
-    "bytes": 16188,
-    "sha256": "51a6b0b7ffb556f319287c09d7ff106b7afcb5d8b2847cacad53a9ee978f5525"
-  },
-  "triple_alpha_energy_generation.pdf": {
-    "bytes": 18699,
-    "sha256": "2e00270817e2f2cacc1483b3ac3aeb31c67438c692946a4280ac215bfc3570cf"
-  },
-  "very_massive_star_radius_evolution.pdf": {
-    "bytes": 16878,
-    "sha256": "5830b2210ca873318f422c78b4198a7ea3fdd8f7795c62fc00da92e23538178c"
+    "bytes": 13654,
+    "sha256": "57267250812989825324df87636e797a660c5ec2a8e032ee90a4c98771063649"
   }
 }

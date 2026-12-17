@@ -22,7 +22,7 @@ def _normalize_mathtext(s):
     return s.replace("$$", "$")
 
 def _hex_list(name, n):
-    cmap = cm.get_cmap(name, n)
+    cmap = matplotlib.colormaps[name].resampled(n)
     return [mcolors.to_hex(cmap(i)) for i in range(n)]
 
 Category10_10 = _hex_list("tab10", 10)
@@ -155,6 +155,34 @@ def _mass_display_label(value):
 
 def _comma_formatter():
     return FuncFormatter(lambda x, pos: _fmt_tick(x))
+
+from matplotlib.ticker import AutoMinorLocator, LogLocator
+
+
+def _rbef_minor_locator(axis, scale):
+    """Minor ticks: AutoMinorLocator on linear axes; on log axes 2-9 per decade,
+    or one tick per decade when major ticks are more than one decade apart."""
+    if scale == "log":
+        locs = [v for v in axis.get_majorticklocs() if v > 0]
+        stride = 1
+        if len(locs) >= 2:
+            stride = max(1, int(round(abs(np.log10(locs[1]) - np.log10(locs[0])))))
+        axis.set_minor_locator(LogLocator(base=10, subs=(1.0,) if stride > 1 else "auto", numticks=999))
+    else:
+        axis.set_minor_locator(AutoMinorLocator())
+
+
+def _rbef_box_ticks(ax, secondary=None):
+    """Closed box: major and minor ticks on the four sides of the axes."""
+    secondary = secondary or {}
+    _rbef_minor_locator(ax.xaxis, ax.get_xscale())
+    _rbef_minor_locator(ax.yaxis, ax.get_yscale())
+    ax.tick_params(which="both", top=True, right=not secondary)
+    for sec in secondary.values():
+        _rbef_minor_locator(sec.yaxis, sec.get_yscale())
+        sec.tick_params(which="both", right=True)
+        sec.yaxis.set_major_formatter(_comma_formatter())
+
 
 class RBefFigure:
     def __init__(self, width=500, height=400, title="", x_axis_label="", y_axis_label="", x_axis_type=None, y_axis_type=None, tools=None, toolbar_location=None, **kwargs):
@@ -352,7 +380,10 @@ class RBefFigure:
                     ax.axhline(loc, color=color, linewidth=lw, linestyle=ls, alpha=alpha)
         self._apply_axis(ax, self.xaxis._proxy._spec, "x")
         self._apply_axis(ax, self.yaxis._proxy._spec, "y")
-        leg = ax.legend(loc="best")
+        _rbef_box_ticks(ax, secondary)
+        # draw a legend only when some series has a label (an empty legend box is not drawn)
+        _handles, _labels = ax.get_legend_handles_labels()
+        leg = ax.legend(loc="best") if _handles else None
         if leg:
             for t in leg.get_texts():
                 t.set_fontsize(_pt(self.legend.label_text_font_size))

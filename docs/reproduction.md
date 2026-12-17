@@ -1,9 +1,33 @@
 # Reproduction
 
-Install the project, configure `STELLAR_RBEF_MIST_DATA` and `STELLAR_RBEF_MESA_DATA`, and execute the main notebook followed by the Kippenhahn notebook. `scripts/reproduce_all_figures.py` automates standard Jupyter execution. Missing data cause explicit failure; nothing is downloaded or synthesized.
+## Figures 24–30 (repository files only)
 
-First run `python scripts/check_external_data.py`. The MIST variable points to the organized root described in `data/README.md`; the MESA variable points directly to the external `LOGS` directory. Start Jupyter in the same configured shell. Missing-file messages are deliberate and must be resolved by organizing external inputs, not by committing model datasets.
+```bash
+python scripts/mesa_figures.py         # Figures 24-29: HR diagram, L, Teff, R, M, timeline
+python scripts/kippenhahn_history.py   # Figure 30: Kippenhahn diagram
+```
 
-Final local validation executed the code cells sequentially in fresh Python processes because the managed sandbox prohibited the local sockets required by a Jupyter kernel. The main workflow completed in 541.441 seconds; Kippenhahn completed in 2.627 seconds and read all 34 profiles. Standard Jupyter-kernel execution remains an external-environment check.
+Both read `mesa/50Msun_Z002/LOGS/history.data` (or the `LOGS` directory given by `STELLAR_RBEF_MESA_DATA`). `scripts/mesa_figures.py` runs the figure functions of the MESA section of the main notebook; `scripts/kippenhahn_history.py` builds the Kippenhahn diagram from the convective-zone (`conv_mx1`, `conv_mx2`) and burning-region (`epsnuc_M_*`, threshold `burn_min2`) columns. No MESA profile file is used.
 
-All 30 PDFs were nonempty and rasterizable. Twenty-five were pixel-identical to manuscript references at 100 dpi. Five differed: central temperature, central density, mass-loss configuration comparison, 4-Gyr metallicity isochrones, and Kippenhahn.
+## Figures 1–23 (MIST data required)
+
+Organize the MIST tracks and isochrones as described in `data/README.md`, then:
+
+```bash
+export STELLAR_RBEF_MIST_DATA=/path/to/organized/mist-data
+export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
+python scripts/check_external_data.py
+python scripts/reproduce_all_figures.py
+```
+
+`scripts/reproduce_all_figures.py` regenerates Figures 24–30, executes the main notebook when `STELLAR_RBEF_MIST_DATA` is set, and writes `figures/generated/generated_manifest.json` (sizes and SHA-256 of the outputs). The notebook can also be run interactively in Jupyter started from the same shell. Missing data cause explicit failures; nothing is downloaded or synthesized.
+
+## Checks
+
+```bash
+python -m pytest
+python scripts/validate_repository.py
+python scripts/compile_manuscript.py   # requires a TeX distribution
+```
+
+In this version, the scripts regenerate Figures 24–30 identically to the files in `manuscript/figures/`. The manuscript compiles without errors (32 pages).

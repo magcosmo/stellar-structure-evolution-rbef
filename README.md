@@ -2,7 +2,7 @@
 
 Computational companion to the manuscript *Evolução estelar com trilhas MIST e simulações MESA em uma abordagem didática para o ensino de Astrofísica*, submitted to the Revista Brasileira de Ensino de Física (RBEF).
 
-The work has a didactic-computational purpose: it connects stellar structure, evolution, mass loss, and nucleosynthesis with reproducible Python analyses of MIST tracks/isochrones and a selected 50-solar-mass MESA calculation.
+The work has a didactic-computational purpose: it connects stellar structure, evolution, mass loss, and nucleosynthesis with reproducible Python analyses of MIST v1.2 tracks and isochrones and of a 50-solar-mass MESA calculation.
 
 ## Authors and affiliation
 
@@ -10,7 +10,26 @@ Matheus Augusto Garcia de Morais (Garcia, M. A.), I. V. B. Carvalho, P. L. L. Ol
 
 ## Status
 
-The computational notebooks execute with the locally configured external datasets. The repository is **not yet fully publication-ready** because the current canonical Overleaf snapshot fails LaTeX compilation at line 251 and five regenerated figures differ visually from their manuscript references. See [`docs/publication_checklist.md`](docs/publication_checklist.md).
+Version 0.2.0 corresponds to the third revised version of the manuscript. `manuscript/` holds its LaTeX source and the 30 figures, and compiles without errors with `python scripts/compile_manuscript.py`. Figures 24–30 (MESA) can be regenerated with the files in this repository alone; Figures 1–23 (MIST) require the external MIST data described below.
+
+## What is in the repository
+
+| Content | Location | Notes |
+|---|---|---|
+| Manuscript source and figures | `manuscript/` | Figures keep the file names used in the article |
+| Main analysis notebook | `notebooks/stellar_structure_evolution_analysis.ipynb` | Figures 1–29 |
+| MESA figures from `history.data` | `scripts/mesa_figures.py` | Figures 24–29, no external data |
+| Kippenhahn diagram from `history.data` | `scripts/kippenhahn_history.py` | Figure 30, no external data |
+| MESA inlists and `history.data` (50 M☉, Z = 0.02) | `mesa/50Msun_Z002/` | MESA profile files are not used and not distributed |
+| Regenerated outputs | `figures/generated/` | Figures 24–30; the MIST figures are written here when the notebook runs |
+| Documentation | `docs/`, `data/README.md` | Figure map, data layout, limitations |
+
+The correspondence between article figures, files, and inputs is in [`docs/figure_manifest.md`](docs/figure_manifest.md).
+
+## Data: obtained from MIST or produced by the authors
+
+- **Obtained from the [MIST website](https://mist.science/), not redistributed here:** the MIST v1.2 evolutionary tracks (`.eep`) and isochrones (`.iso`) used in Figures 1–23. [`data/README.md`](data/README.md) lists the grids and explains how to organize them.
+- **Produced by the authors, in this repository:** the analysis code, notebook, and scripts; the inlists and `history.data` of the 50-solar-mass MESA run; and the figures.
 
 ## Installation
 
@@ -18,62 +37,43 @@ The computational notebooks execute with the locally configured external dataset
 python -m pip install -e ".[notebooks,test]"
 ```
 
-The validated local environment used Python 3.13.5, NumPy 2.1.3, pandas 2.2.3, Matplotlib 3.10.0, Bokeh 3.6.2, h5py 3.12.1, and nbformat 5.10.4. Dependency ranges are intentionally not exact reproducibility pins.
-
-## External data
-
-Complete MIST data and MESA profiles are not distributed. Configure:
-
-```bash
-export STELLAR_RBEF_MIST_DATA=/path/to/public-layout-mist-data
-export STELLAR_RBEF_MESA_DATA=/path/to/MESA/LOGS
-export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
-python scripts/check_external_data.py
-jupyter lab
-```
-
-The MIST root must follow the layout in [`data/README.md`](data/README.md). The MESA `LOGS` directory must provide `history.data`; the Kippenhahn workflow additionally requires `profiles.index` and its corresponding profile files.
-
-Run Jupyter from the same shell that received the environment variables. The empty placeholders below `data/mist/` document the required layout; the notebooks do not expect those directories to populate themselves, and missing inputs must never be committed merely to silence an error.
+Software versions: Figures 1–23 were produced with Python 3.13.5, NumPy 2.1.3, pandas 2.2.3, and Matplotlib 3.10.1 (Figures 13, 14, and 17 were later redrawn with corrected labels). For this version, minor ticks and ticks on the four sides of each panel were added to their PDF files without re-running the MIST analysis; the notebook code now draws the same tick style. Figures 24–30 were regenerated for this version with Python 3.13 and Matplotlib 3.11.2. The figures are drawn with Matplotlib through a Bokeh-compatible layer (`src/stellar_rbef/plotting/rbef_compat.py`), so they do not depend on the installed Bokeh version. The code runs with Matplotlib 3.8 or newer; dependency ranges in `pyproject.toml` are not exact reproducibility pins.
 
 ## Reproduction
 
-Open and execute, in order:
-
-- `notebooks/stellar_structure_evolution_analysis.ipynb`
-- `notebooks/kippenhahn_diagram.ipynb`
-
-Or run:
+Figures 24–30, with the files in this repository only:
 
 ```bash
+python scripts/mesa_figures.py         # Figures 24-29
+python scripts/kippenhahn_history.py   # Figure 30
+```
+
+All figures, after organizing the MIST data as described in [`data/README.md`](data/README.md):
+
+```bash
+export STELLAR_RBEF_MIST_DATA=/path/to/organized/mist-data
+export PYTHONPATH="$PWD/src:${PYTHONPATH:-}"
+python scripts/check_external_data.py
 python scripts/reproduce_all_figures.py
 ```
 
-Generated public figures are written to `figures/generated/`. In the configured local validation, all 30 manuscript figures were generated. Twenty-five were pixel-identical to their references at the tested rasterization, while five documented outputs differed visually. No claim of scientific equivalence is made without human validation. Manuscript reference figures retain their canonical Overleaf names under `manuscript/figures/`; the explicit mapping is in [`docs/figure_manifest.md`](docs/figure_manifest.md).
+or open the notebook in Jupyter from the same shell. `STELLAR_RBEF_MESA_DATA` is optional; by default the code reads `mesa/50Msun_Z002/LOGS/history.data`. Outputs are written to `figures/generated/` with descriptive English names.
 
-## Repository structure
+## The 50-solar-mass MESA calculation
 
-- `src/stellar_rbef/`: path configuration, readers, labels, plotting, and Kippenhahn support.
-- `notebooks/`: the two public computational workflows.
-- `manuscript/`: byte-preserved snapshot of the canonical Overleaf project subset.
-- `mesa/`: selected inlists and approved `history.data` only.
-- `data/`: external-data layout documentation; no complete MIST files.
-- `figures/generated/`: regenerated scientific outputs.
-- `docs/`: provenance, limitations, selection criteria, and validation status.
-- `tests/`: tests that do not require complete external datasets.
+- MESA r23.05.1, initial mass 50 M☉, Z = 0.02, wind scaling factors 2.0 (non-default); inlists in `mesa/50Msun_Z002/inlists/`.
+- The calculation starts from the ZAMS, to which an age t₀ = 1 Myr is assigned; the integrated time is Δt = t − t₀.
+- It covers the whole main sequence (central hydrogen X_c < 10⁻⁴ at Δt ≈ 4.231 Myr) and the following ≈ 4.7 thousand years, at the beginning of the crossing of the HR diagram. The mass decreases from 50 to 26.42 M☉, almost all of it during the main sequence.
+- The run has 1660 models; `history.data` stores 333 of them. It was stopped manually after model 1660, when the time step had fallen to about one year; up to that point it took about 6 hours on a personal computer.
 
 ## Scientific limitations
 
-Low-mass tracks may retain pre-ZAMS points. The relation among `skip_first=200`, EEP 202, and physical age-based selections remains a documented scientific question. The 50-solar-mass MESA calculation covers approximately 5.2 Myr and remains essentially on the main sequence; it must not be described as reaching later phases.
-
-## Manuscript policy
-
-The Overleaf project is the editorial source of truth. `manuscript/` is a verifiable snapshot and must not accumulate independent scientific or editorial changes.
+See [`docs/limitations.md`](docs/limitations.md). In short: the MESA run does not reach helium burning; low-mass MIST tracks keep pre-ZAMS points in the time plots; the MIST grid includes no rotation for M ≤ 1.2 M☉; and `history.data` records only the two largest convective zones of each model.
 
 ## Citation and license
 
-Citation metadata are provided in `CITATION.cff`. Original repository software is MIT-licensed; important exclusions are listed in `LICENSE-NOTICE.md`.
+Citation metadata are provided in `CITATION.cff`. Original repository software is MIT-licensed; exclusions are listed in `LICENSE-NOTICE.md`.
 
 ## Acknowledgements and contact
 
-This project uses MIST and MESA resources under their respective terms. For reproducibility questions or proposed scientific changes, open an issue after the repository is published; do not include private datasets or referee correspondence.
+This project uses MIST and MESA resources under their respective terms. For reproducibility questions, open an issue; do not include private datasets or referee correspondence.

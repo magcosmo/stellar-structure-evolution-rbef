@@ -7,6 +7,7 @@ import os
 import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parents[1]
 
 MIST_DIRS = (
     "tracks/low_mass_no_rotation",
@@ -52,26 +53,17 @@ def main() -> int:
             if not find_suffix(mist, ".iso"):
                 errors.append(f"No .iso inputs found below: {mist}")
 
-    if not mesa_value:
-        errors.append("STELLAR_RBEF_MESA_DATA is not set to an external MESA LOGS directory.")
-    else:
-        logs = Path(mesa_value).expanduser()
-        if not logs.is_dir():
-            errors.append(f"MESA LOGS directory does not exist: {logs}")
-        else:
-            for name in ("history.data", "profiles.index"):
-                if not (logs / name).is_file():
-                    errors.append(f"Missing MESA input: {logs / name}")
-            profiles = sorted(logs.glob("profile*.data"))
-            if len(profiles) < 34:
-                errors.append(f"Expected 34 MESA profile files for Kippenhahn; found {len(profiles)} in {logs}")
+    # MESA: the repository includes the history.data of the 50 Msun run; the variable is optional.
+    logs = Path(mesa_value).expanduser() if mesa_value else ROOT / "mesa" / "50Msun_Z002" / "LOGS"
+    if not (logs / "history.data").is_file():
+        errors.append(f"Missing MESA input: {logs / 'history.data'}")
 
     if errors:
         print("External-data validation failed:", file=sys.stderr)
         for error in errors:
             print(f"- {error}", file=sys.stderr)
         print(
-            "Configure the environment variables as documented. Complete MIST data and MESA profiles are intentionally not stored in Git; an empty repository data directory is not an instruction to commit them.",
+            "Configure the environment variables as documented. Complete MIST data are intentionally not stored in Git; an empty repository data directory is not an instruction to commit them.",
             file=sys.stderr,
         )
         return 1

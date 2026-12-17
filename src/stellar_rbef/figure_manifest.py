@@ -1,4 +1,7 @@
-"""Canonical mapping from manuscript figure names to generated public names."""
+"""Canonical mapping from manuscript figure names to generated public names.
+
+The mapping is ordered as the figures appear in the article (Figures 1-30).
+"""
 
 FIGURE_NAME_MAP = {
     "diagrama_hr_baixa_massa_padronizado.pdf": "hr_diagram_low_mass_nonrotating.pdf",
@@ -33,4 +36,16 @@ FIGURE_NAME_MAP = {
     "kippenhahn_padronizado.pdf": "kippenhahn_diagram.pdf",
 }
 
+ARTICLE_FIGURE_NUMBER = {name: number for number, name in enumerate(FIGURE_NAME_MAP, start=1)}
+
+# Figures written by the main notebook (MIST data required for Figures 1-23).
 MAIN_NOTEBOOK_FIGURES = {k: v for k, v in FIGURE_NAME_MAP.items() if k != "kippenhahn_padronizado.pdf"}
+
+# Figures 24-29: scripts/mesa_figures.py (or the MESA section of the notebook).
+MESA_FIGURES = {k: v for k, v in FIGURE_NAME_MAP.items() if 24 <= ARTICLE_FIGURE_NUMBER[k] <= 29}
+
+# Figure 30: scripts/kippenhahn_history.py, from history.data only.
+KIPPENHAHN_FIGURE = {"kippenhahn_padronizado.pdf": "kippenhahn_diagram.pdf"}
+
+# Figures that can be regenerated with the files distributed in this repository.
+REPOSITORY_FIGURES = {**MESA_FIGURES, **KIPPENHAHN_FIGURE}
