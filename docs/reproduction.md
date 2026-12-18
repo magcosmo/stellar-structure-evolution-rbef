@@ -30,4 +30,4 @@ python scripts/validate_repository.py
 python scripts/compile_manuscript.py   # requires a TeX distribution
 ```
 
-In this version, the scripts regenerate Figures 24–30 identically to the files in `manuscript/figures/`. The manuscript compiles without errors (32 pages).
+The scripts regenerate Figures 24–30 as in `manuscript/figures/`. They fix the Matplotlib settings that affect the drawing (font, hinting and resolution), so the result does not depend on the local Matplotlib configuration. The manuscript compiles without errors (32 pages).

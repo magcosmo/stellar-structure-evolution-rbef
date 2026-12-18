@@ -8,6 +8,8 @@
 - Plotting layer: no empty legend box, major and minor ticks on the four sides of each panel, decimal comma on the right axis of the timeline, colormap call compatible with current Matplotlib.
 - Notebook: region outside the convective core labelled "Fora do núcleo" (Figures 13–14); [Fe/H] values in the panel labels of Figure 17.
 - `figures/generated/` keeps only the outputs that the repository can regenerate by itself (Figures 24–30).
+- The figure scripts fix the Matplotlib settings that affect the drawing (DejaVu Sans font, hinting, resolution), so the output does not depend on the local Matplotlib configuration; Figures 24–29 were regenerated with these settings (same data).
+- MIST links point to the MIST v1.2 page.
 - Documentation aligned with the article: MESA run (main sequence plus ≈ 4.7 kyr; stopped manually; ≈ 6 h), software versions, data layout, figure manifest.
 
 ## 0.1.0 — preparation

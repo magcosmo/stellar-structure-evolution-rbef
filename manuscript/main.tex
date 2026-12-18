@@ -5,9 +5,8 @@
 \usepackage{xcolor}
 \newcommand{\rev}[1]{#1}% destaque da R2 removido na R3
 \newcommand{\revtres}[1]{\ifmmode\boldsymbol{#1}\else{\bfseries\boldmath #1}\fi}% alterações da R3 (negrito)
-% Alterações da auditoria de 15/12/2026 (vermelho). Para remover o destaque, troque a linha abaixo por:
-% \newcommand{\revq}[1]{#1}
-\DeclareRobustCommand{\revq}[1]{\ifmmode{\color{red!75!black}#1}\else{\leavevmode\color{red!75!black}#1}\fi}
+% Alterações da auditoria de 15/12/2026 (negrito, como \revtres)
+\DeclareRobustCommand{\revq}[1]{\revtres{#1}}
 \usepackage{icomma}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -77,9 +76,9 @@ Stellar evolution is one of the pillars of modern astrophysics, providing the ba
 
 {This work presents a didactic-computational study of stellar evolution using: (i) public evolutionary tracks and isochrones from the MIST~1.2 project ($0.3$--$40\,\rm M_\odot$); and (ii) a simulation of a $50\,\rm M_\odot$ star in the MESA code (v.~r23.05.1). The aim is to integrate, in a single documented and partially reproducible study, the analysis of evolutionary tracks, isochrones, temporal evolution of internal parameters, and nucleosynthesis, as a quantitative teaching resource for Physics and Astronomy courses.}
 
-We use MIST project evolutionary tracks to analyze HR diagrams {with rotation ($v/v_{\text{crit}} = 0.4$) and without rotation} . We complement this with a detailed temporal analysis of internal parameters (radius, effective temperature, energy production via pp chains, CNO, and triple-$\alpha$, central temperature and density) and a specific simulation in the MESA code for a 50~M$_\odot$ star with intense winds. \rev{As a teaching application, these resources are organized into a sequence of activities that involves the interpretation of tracks and isochrones, the calculation of evolutionary scales, the comparison between different physical parameters, the analysis of the MESA simulation, and the comparison with observational data.}
+We use MIST project evolutionary tracks to analyze HR diagrams {with rotation ($v/v_{\text{crit}} = 0.4$) and without rotation}. We complement this with a detailed temporal analysis of internal parameters (radius, effective temperature, energy production via pp chains, CNO, and triple-$\alpha$, central temperature and density) and a specific simulation in the MESA code for a 50~M$_\odot$ star with intense winds. \rev{As a teaching application, these resources are organized into a sequence of activities that involves the interpretation of tracks and isochrones, the calculation of evolutionary scales, the comparison between different physical parameters, the analysis of the MESA simulation, and the comparison with observational data.}
 
-The trajectories show the strong dependence of evolution on mass: low-mass stars evolve slowly and are dominated by the pp chain (proton-proton), whereas massive stars evolve rapidly and are dominated by the CNO (Carbon-Nitrogen-Oxygen) cycle. \revq{In the models between 3 and 40~M$_\odot$, rotation increases main-sequence lifetimes by $\sim$2\% to $\sim$8\%, with a non-monotonic dependence on mass. For $M \leq 1.2$~M$_\odot$ the MIST grid does not include rotation, so its effect cannot be assessed at those masses.} \rev{Temporal analysis revealed distinct structural behaviors: $5\,\mathrm{M}_\odot$ models show peaks in central density ($\rho_c$) associated with partial core degeneracy, while the contribution of radiation pressure becomes progressively more important in the more massive models.} \revtres{In the illustrative MESA simulation of a $50\,\rm M_\odot$ star, started on the zero-age main sequence and using artificially enhanced winds with non-standard scaling factors of $2.0$, the model lost $47\%$ of its initial mass, almost all of it still on the main sequence over $\approx 4.24$~Myr of computed evolution, and its radius grew by a factor of about $51$ at the onset of post-main-sequence evolution.}\rev{ These values are specific to the adopted configuration and should not be interpreted as general predictions for stars of this mass.}
+The trajectories show the strong dependence of evolution on mass: low-mass stars evolve slowly and are dominated by the pp chain (proton-proton), whereas massive stars evolve rapidly and are dominated by the CNO (Carbon-Nitrogen-Oxygen) cycle. \revq{In the models between 3 and 40~M$_\odot$, rotation increases main-sequence lifetimes by $\sim$2\% to $\sim$8\%, with a non-monotonic dependence on mass. For $M \leq 1.2$~M$_\odot$ the MIST grid does not include rotation, so its effect cannot be assessed at those masses.} \rev{Temporal analysis revealed distinct structural behaviors: $5\,\mathrm{M}_\odot$ models show peaks in central density ($\rho_c$) associated with partial core degeneracy, while the contribution of radiation pressure becomes progressively more important in the more massive models.} \revtres{In the illustrative MESA simulation of a $50\,\rm M_\odot$ star, started on the zero-age main sequence and using artificially enhanced winds with non-standard scaling factors of $2.0$, the model lost $47\%$ of its initial mass, almost all of it still on the main sequence, over $\approx 4.24$~Myr of computed evolution, and its radius grew by a factor of about $51$ at the onset of post-main-sequence evolution.}\rev{ These values are specific to the adopted configuration and should not be interpreted as general predictions for stars of this mass.}
 
 {The work provides a documented and partially reproducible methodological framework — public MIST data, a MESA simulation with published inlist (Appendix), and temporal parameter analysis — as a quantitative teaching resource for stellar physics. The nucleosynthesis discussion illustrates the astrophysical origin of most natural elements and connects the stellar life cycle to galactic chemical enrichment patterns.}
 \end{abstractinenglish}
@@ -175,7 +174,7 @@ o uso de trilhas evolutivas públicas do MIST e de uma simulação no código ME
 
 \rev{A contribuição do artigo consiste na integração de dados públicos, rotinas de análise, representações gráficas e uma simulação MESA em um material didático-computacional. Além de apresentar os resultados físicos, o trabalho propõe uma arquitetura de utilização em disciplinas de Astrofísica, Estrutura e Evolução Estelar ou Física Computacional, com público-alvo, pré-requisitos, objetivos de aprendizagem e atividades descritos na Seção~\ref{sec:proposta_didatica}.}
 
-\rev{Para o tratamento dos dados e a produção das figuras, utilizamos a linguagem Python e as bibliotecas pandas \citep{mckinney2010}, NumPy \citep{harris2020array} e Bokeh \citep{bokeh2018}. O pandas foi empregado na leitura, organização e seleção dos dados evolutivos, o NumPy nas operações numéricas e o Bokeh na construção e exportação das
+\rev{Para o tratamento dos dados e a produção das figuras, utilizamos a linguagem Python e as bibliotecas pandas \citep{mckinney2010}, NumPy \citep{harris2020array} e \revtres{Matplotlib} \citep{hunter2007}. O pandas foi empregado na leitura, organização e seleção dos dados evolutivos, o NumPy nas operações numéricas e o \revtres{Matplotlib} na construção e exportação das
 visualizações.}
 
 \rev{Também utilizamos o MESA (\textit{Modules for Experiments in Stellar Astrophysics}) para calcular a evolução do modelo de $50\,\mathrm{M}_\odot$. \revtres{As saídas do MESA foram lidas e analisadas com rotinas próprias em Python, disponíveis no repositório associado (Apêndice~\ref{appendix:A}).} Entre as grandezas examinadas estão luminosidade, temperatura efetiva, idade, raio e massa estelar.}
@@ -211,7 +210,7 @@ As Figuras \ref{fig:plot1a} e \ref{fig:plot1b} apresentam as trajetórias evolut
 A Figura~\ref{fig:plot1a} exibe trajetórias para estrelas de massas {0,3}, {0,5}, {0,8}, 1, 3 e 5~M\(_\odot\). Podemos observar três regimes distintos:
 
 \begin{itemize}
-    \item Massas muito baixas: Estas estrelas ocupam a região inferior direita do diagrama HR, com baixas luminosidades e temperaturas efetivas. \revq{A estrela de $0{,}3\,\rm M_\odot$ é totalmente convectiva, o que homogeneíza sua composição química. As trilhas são curtas no diagrama: no intervalo disponível, $\log T_{\rm eff}$ varia menos de $0{,}06$~dex, e $\log L$, entre $0{,}2$ e $0{,}7$~dex.} Sua evolução é dominada por queima de hidrogênio via cadeia próton-próton e \revq{seus tempos de vida na sequência principal são da ordem de $10^{11}$~anos em $0{,}5\,\rm M_\odot$ (Tabela~\ref{tab:comparacao_baixa_massa}) e ainda maiores em $0{,}3\,\rm M_\odot$}{ — previsão teórica dos modelos de evolução estelar (esses tempos excedem a idade do Universo), com suporte observacional indireto na existência de estrelas de baixíssima massa essencialmente não-evoluídas}.
+    \item Massas muito baixas: Estas estrelas ocupam a região inferior direita do diagrama HR, com baixas luminosidades e temperaturas efetivas. \revq{A estrela de $0{,}3\,\rm M_\odot$ é totalmente convectiva, o que homogeneíza sua composição química. As trilhas são curtas no diagrama: no intervalo disponível, $\log T_{\rm eff}$ varia menos de $0{,}06$~dex, e $\log L$, entre $0{,}2$ e $0{,}7$~dex.} Sua evolução é dominada por queima de hidrogênio via cadeia próton-próton e \revq{seus tempos de vida na sequência principal são da ordem de $10^{11}$~anos em $0{,}5\,\rm M_\odot$ (Tabela~\ref{tab:comparacao_baixa_massa}) e ainda maiores em $0{,}3\,\rm M_\odot$}{ — previsão teórica dos modelos de evolução estelar (esses tempos excedem a idade do Universo), com suporte observacional indireto na existência de estrelas de baixíssima massa essencialmente \revtres{não evoluídas}}.
 
     \item Massa solar e próximas: Localizam-se na sequência principal em \(\log(L/L_\odot) \approx 0\) e \(\log T_{\rm eff} \approx {3,75}\) (estrela solar). Apresentam uma evolução típica: após alguns bilhões de anos, esgotam o hidrogênio no núcleo, saem da sequência principal (ponto de \textit{turnoff}) e expandem o envelope, movendo-se para o ramo das gigantes (aumento de luminosidade e diminuição de temperatura efetiva). \revq{A variação em luminosidade é grande: quase 4 ordens de grandeza entre a ZAMS e o topo dos ramos de gigantes, muito maior que a das estrelas massivas (Seção~\ref{sec:altamassa}).}
 
@@ -321,7 +320,7 @@ A rotação modifica profundamente a estrutura e a evolução estelar, introduzi
 \begin{itemize}
 
     \item Achatamento Rotacional e o Teorema de von Zeipel:  
-    A rotação rápida leva a um achatamento do corpo estelar devido ao aumento da força centrífuga no equador. Como consequência, a gravidade efetiva \(g_{\mathrm{eff}}\) torna-se maior nos polos e menor no equador. Pelo teorema de von Zeipel \citep{vonZeipel1924}, em estrelas cujo envelope é dominado por transporte radiativo a temperatura efetiva superficial se relaciona com a gravidade efetiva como 
+    A rotação rápida leva a um achatamento do corpo estelar devido ao aumento da força centrífuga no equador. Como consequência, a gravidade efetiva \(g_{\mathrm{eff}}\) torna-se maior nos polos e menor no equador. Pelo teorema de von Zeipel \citep{vonZeipel1924}, em estrelas cujo envelope é dominado por transporte radiativo, a temperatura efetiva superficial se relaciona com a gravidade efetiva como 
 
     \begin{equation}
         \hspace{0.4\linewidth}T_{\mathrm{eff}} \propto g_{\mathrm{eff}}^{1/4},
@@ -339,7 +338,7 @@ A rotação modifica profundamente a estrutura e a evolução estelar, introduzi
         
         \item instabilidade de \textit{shear}, produzida por gradientes de velocidade diferencial;
         
-        \item turbulência horizontal, que promove homogeneização química.
+        \item turbulência horizontal, que promove \revtres{homogeneização} química.
         
     \end{itemize}
     
@@ -646,7 +645,7 @@ A evolução estelar é governada por processos físicos intimamente dependentes
 
 \subsection{Raio}
 
-\rev{A evolução temporal do raio estelar apresenta um comportamento fortemente dependente da massa inicial, refletindo diferenças na estrutura interna e nas escalas de evolução nuclear. A Figura~\ref{fig:RaioXTempo} mostra as trajetórias evolutivas para estrelas de $0{,}5$, $1$, $5$, $10$, $15$ e $25\,\mathrm{M}_\odot$, considerando apenas os pontos com idades superiores a $1\,\mathrm{Myr}$. Esse corte foi utilizado somente para retirar as fases pré sequência principal mais iniciais e facilitar a visualização das curvas, não correspondendo a uma seleção física da ZAMS.}
+\rev{A evolução temporal do raio estelar apresenta um comportamento fortemente dependente da massa inicial, refletindo diferenças na estrutura interna e nas escalas de evolução nuclear. A Figura~\ref{fig:RaioXTempo} mostra as trajetórias evolutivas para estrelas de $0{,}5$, $1$, $5$, $10$, $15$ e $25\,\mathrm{M}_\odot$, considerando apenas os pontos com idades superiores a $1\,\mathrm{Myr}$. Esse corte foi utilizado somente para retirar as fases \revtres{pré-sequência} principal mais iniciais e facilitar a visualização das curvas, não correspondendo a uma seleção física da ZAMS.}
 
 \rev{Para as estrelas de baixa massa, uma parcela significativa da evolução pré-ZAMS permanece na figura. De acordo com os valores apresentados na Tabela~\ref{tab:validacao}, os modelos de $0{,}5$ e $1\,\mathrm{M}_\odot$ alcançam a ZAMS apenas em aproximadamente $1{,}57\times10^{8}$ e $4{,}19\times10^{7}$ anos, respectivamente. Por outro lado, para as estrelas mais massivas, que alcançam a ZAMS antes de $1\,\mathrm{Myr}$, o corte também remove parte da evolução inicial na sequência principal. Por essa razão, a identificação da ZAMS, da TAMS e das demais fases evolutivas é realizada por meio dos EEPs da grade MIST, e não pelo corte temporal global.}
 
@@ -672,7 +671,7 @@ A evolução estelar é governada por processos físicos intimamente dependentes
 \rev{Para as estrelas de alta massa, as escalas evolutivas são ainda menores, variando de poucos milhões a aproximadamente $10^{7}$ anos. Como esses modelos alcançam a ZAMS antes de
 $1\,\mathrm{Myr}$, as curvas mostradas na figura não incluem a parte inicial de sua evolução na sequência principal. Ainda assim, observa-se que essas estrelas apresentam raios maiores e uma expansão do envelope mais precoce do que os modelos de baixa massa. Em fases pós-sequência principal, alguns modelos alcançam raios superiores a $10^{3}\,\mathrm{R}_\odot$, característicos de configurações supergigantes.}
 
-\rev{\revq{Nas trilhas de $1$ e $5\,\rm M_\odot$, a redução final do raio corresponde à fase pós-AGB e ao início do resfriamento como anã branca: nos últimos pontos, $R \approx 0{,}019$ e $0{,}014\,\rm R_\odot$, respectivamente. Nas estrelas massivas,} as reduções de raio observadas nas partes finais de algumas curvas representam mudanças estruturais ocorridas nas etapas evolutivas cobertas pelas trilhas MIST. O significado físico dessas contrações depende da massa inicial, da fase evolutiva e do EEP final alcançado por cada modelo. Elas podem estar associadas, por exemplo, a uma contração térmica, a uma mudança de fase evolutiva ou à exposição de camadas mais quentes, não devendo ser interpretadas apenas a partir da figura como colapso dinâmico, colapso do núcleo, formação imediata de um remanescente compacto ou estágio pré supernova.}
+\rev{\revq{Nas trilhas de $1$ e $5\,\rm M_\odot$, a redução final do raio corresponde à fase pós-AGB e ao início do resfriamento como anã branca: nos últimos pontos, $R \approx 0{,}019$ e $0{,}014\,\rm R_\odot$, respectivamente. Nas estrelas massivas,} as reduções de raio observadas nas partes finais de algumas curvas representam mudanças estruturais ocorridas nas etapas evolutivas cobertas pelas trilhas MIST. O significado físico dessas contrações depende da massa inicial, da fase evolutiva e do EEP final alcançado por cada modelo. Elas podem estar associadas, por exemplo, a uma contração térmica, a uma mudança de fase evolutiva ou à exposição de camadas mais quentes, não devendo ser interpretadas apenas a partir da figura como colapso dinâmico, colapso do núcleo, formação imediata de um remanescente compacto ou estágio \revtres{pré-supernova}.}
 
 \rev{Em resumo, a Figura~\ref{fig:RaioXTempo} evidencia três
 comportamentos principais:}
@@ -910,7 +909,7 @@ De modo geral, observa-se que quanto maior a massa inicial da estrela, mais elev
 
 \subsection{Densidade do Núcleo}
 
-A densidade central ($\rho_c$) constitui um dos parâmetros internos mais sensíveis ao balanço entre contração gravitacional e os mecanismos de suporte de pressão atuantes no interior estelar. A Figura~\ref{fig:DensCentralXTempo} evidencia comportamentos não-monotônicos ao longo da evolução e entre diferentes massas iniciais, revelando que a relação entre massa e densidade central é mais complexa do que uma dependência direta com a gravidade. Em particular, a presença ou ausência de degenerescência eletrônica desempenha papel decisivo na forma dessas curvas.
+A densidade central ($\rho_c$) constitui um dos parâmetros internos mais sensíveis ao balanço entre contração gravitacional e os mecanismos de suporte de pressão atuantes no interior estelar. A Figura~\ref{fig:DensCentralXTempo} evidencia comportamentos \revtres{não monotônicos} ao longo da evolução e entre diferentes massas iniciais, revelando que a relação entre massa e densidade central é mais complexa do que uma dependência direta com a gravidade. Em particular, a presença ou ausência de degenerescência eletrônica desempenha papel decisivo na forma dessas curvas.
 
 \begin{figure} 
     \centering
@@ -923,9 +922,9 @@ Para estrelas de baixa massa, como ${0,5}$ e $1\,{\rm M_{\odot}}$, {o gráfico a
 
 A estrela de $5\,{\rm M_{\odot}}$ exibe o comportamento mais notável entre todas as massas analisadas, apresentando o maior pico de densidade central, com $\rho_c \sim {1{,}25}\times 10^7$\,g\,cm$^{-3}$ {nos pulsos térmicos da fase TPAGB (${\sim}115{,}6$ Myr)}. \revtres{O crescimento da massa do núcleo de C/O, alimentado pela queima em camadas, e sua contração progressiva produzem o pico observado.} Estrelas de massa intermediária são particularmente sensíveis a reorganizações estruturais que aparecem como variações intensas na densidade central.
 
-{O pico $\rho_c \approx 1{,}25 \times 10^7\ \mathrm{g\,cm}^{-3}$ durante os pulsos térmicos da TPAGB (${\sim}115{,}6$ Myr) reflete a degenerescência eletrônica do núcleo de C/O da estrela de $5\,\rm M_\odot$. Importa notar que esse núcleo de C/O forma-se ao término da queima não-degenerada de hélio na fase CHeB (${\sim}101$--$115$ Myr) e somente se torna eletronicamente degenerado na contração subsequente, já nas fases AGB e TPAGB, e não durante a queima central de hélio em si. \revtres{Dentro do intervalo coberto pela trilha, esse núcleo não alcança as condições termodinâmicas e estruturais necessárias para iniciar a queima de carbono: a temperatura central máxima ao longo de toda a trilha é $\approx 3 \times 10^{8}$~K, e a fração central de $^{12}$C permanece $\approx 0{,}42$ até o último ponto. A ignição do carbono não é determinada por um limiar universal de densidade; ela depende conjuntamente da temperatura, da densidade, do grau de degenerescência eletrônica, da abundância de carbono, da estrutura do núcleo e das perdas de energia por neutrinos~\citep{kippenhahn2012,Woosley2002}.} A massa desse núcleo permanece inferior ao limite de Chandrasekhar ($M_\mathrm{Ch} \approx 1{,}4\,\rm M_\odot$), conforme esperado pela relação empírica massa inicial--final para progenitoras nessa faixa de massa \citep{salaris2005}, abaixo do qual a pressão de degenerescência eletrônica é suficiente para sustentar a estrutura sem colapso gravitacional.}
+{O pico $\rho_c \approx 1{,}25 \times 10^7\ \mathrm{g\,cm}^{-3}$ durante os pulsos térmicos da TPAGB (${\sim}115{,}6$ Myr) reflete a degenerescência eletrônica do núcleo de C/O da estrela de $5\,\rm M_\odot$. Importa notar que esse núcleo de C/O forma-se ao término da queima \revtres{não degenerada} de hélio na fase CHeB (${\sim}101$--$115$ Myr) e somente se torna \revtres{eletronicamente} degenerado na contração subsequente, já nas fases AGB e TPAGB, e não durante a queima central de hélio em si. \revtres{Dentro do intervalo coberto pela trilha, esse núcleo não alcança as condições termodinâmicas e estruturais necessárias para iniciar a queima de carbono: a temperatura central máxima ao longo de toda a trilha é $\approx 3 \times 10^{8}$~K, e a fração central de $^{12}$C permanece $\approx 0{,}42$ até o último ponto. A ignição do carbono não é determinada por um limiar universal de densidade; ela depende conjuntamente da temperatura, da densidade, do grau de degenerescência eletrônica, da abundância de carbono, da estrutura do núcleo e das perdas de energia por neutrinos~\citep{kippenhahn2012,Woosley2002}.} A massa desse núcleo permanece inferior ao limite de Chandrasekhar ($M_\mathrm{Ch} \approx 1{,}4\,\rm M_\odot$), conforme esperado pela relação empírica massa inicial--final para progenitoras nessa faixa de massa \citep{salaris2005}, abaixo do qual a pressão de degenerescência eletrônica é suficiente para sustentar a estrutura sem colapso gravitacional.}
 
-{A estrela ejeta o envelope na TPAGB e deixa esse núcleo como resíduo: uma anã branca de C/O. O contraste com estrelas de baixa massa ($M \lesssim 2\,\rm M_\odot$) é instrutivo: nessas estrelas o núcleo de hélio já está degenerado antes de atingir a temperatura de ignição (${\sim}10^8$ K), de modo que a queima se inicia de forma explosiva: o \textit{helium flash}. Na estrela de $5\,\rm M_\odot$ isso não ocorre: o núcleo de hélio entra em ignição de forma não degenerada, com a queima central de He (CHeB) transcorrendo de modo estável; apenas o resíduo de C/O resultante atinge o regime degenerado durante a contração pós-CHeB.}
+{A estrela ejeta o envelope na TPAGB e deixa esse núcleo como resíduo: uma anã branca de C/O. O contraste com estrelas de baixa massa ($M \lesssim 2\,\rm M_\odot$) é instrutivo: nessas estrelas o núcleo de hélio já está degenerado antes de atingir a temperatura de ignição (${\sim}10^8$ K), de modo que a queima se inicia de forma explosiva: o \textit{helium flash}. Na estrela de $5\,\rm M_\odot$ isso não ocorre: o núcleo de hélio \revtres{entra em ignição de forma não degenerada}, com a queima central de He (CHeB) transcorrendo de modo estável; apenas o resíduo de C/O resultante atinge o regime degenerado durante a contração pós-CHeB.}
 
 \rev{Para as estrelas massivas ($10$--$25\,\mathrm{M}_\odot$), as densidades centrais máximas obtidas são inferiores às dos modelos de massa intermediária, alcançando valores da ordem de $10^{5}$--$10^{6}\,\mathrm{g\,cm^{-3}}$. Esse comportamento é compatível com núcleos mais quentes e com uma contribuição progressivamente mais importante da pressão de radiação para o suporte interno. \revq{Além disso, essas trilhas terminam na queima central de carbono; a densidade central continuaria a crescer nas fases seguintes, até o colapso do núcleo.}}
 
@@ -985,7 +984,7 @@ Além disso, os ventos radiativos (visíveis na linha da massa total nas figuras
 As diferenças na arquitetura convectiva têm consequências diretas para:
 \begin{itemize}
   \item \emph{Tempos de vida}: {para uma dada massa, núcleos convectivos maiores aumentam a quantidade de combustível bem misturado disponível, o que pode até prolongar a permanência na sequência principal. O tempo de vida mais curto das estrelas massivas decorre, sobretudo, da forte dependência da luminosidade com a massa ($L \propto M^{\sim 3-4}$, já discutida na relação massa--luminosidade), e não simplesmente da existência de um núcleo convectivo maior}.
-  \item \emph{Mistura química}: convecção homogeniza regiões internas, alterando \textit{yields} e a composição superficial (\textit{dredge-ups}).
+  \item \emph{Mistura química}: convecção \revtres{homogeneíza} regiões internas, alterando \textit{yields} e a composição superficial (\textit{dredge-ups}).
   \item \emph{Queima nuclear}: conchas convectivas favorecem camadas ricas em produtos de fusão que participam dos ciclos nucleares e afetam os {\textit{yields}}.
   \item \emph{Efeitos de ventos e rotação}: perda de massa e rotação alteram gradientes térmicos e químicos, influenciando a extensão das zonas convectivas e o destino final da estrela \citep{langer2012,Maeder2009} \revtres{(a rotação não está incluída nas trilhas das Figuras~\ref{fig:zonas1} e~\ref{fig:zonas2})}.
 \end{itemize}
@@ -1030,7 +1029,7 @@ Nas estrelas massivas ($10$--$25\,\rm M_{\odot}$), a perda de massa apresenta um
     \label{fig:EfeitosNaPerdaXTempo}
 \end{figure}
 
-A inclusão de rotação e metalicidade permite uma análise mais realista dos ventos estelares, já que ambos os fatores alteram de maneira significativa a eficiência da perda de massa. A Figura~\ref{fig:EfeitosNaPerdaXTempo} apresenta uma comparação entre três configurações: rotação com $v/v_{\text{crit}} = {0,4}$, {rotação com metalicidade quase-solar ($[\mathrm{Fe/H}] = +0{,}02$, $Z \approx 0{,}015$)} e {rotação com alta metalicidade ($[\mathrm{Fe/H}] = +0{,}20$, $Z \approx 0{,}022$, ${\approx}1{,}6\times$ a metalicidade solar)}.
+A inclusão de rotação e metalicidade permite uma análise mais realista dos ventos estelares, já que ambos os fatores alteram de maneira significativa a eficiência da perda de massa. A Figura~\ref{fig:EfeitosNaPerdaXTempo} apresenta uma comparação entre três configurações: rotação com $v/v_{\text{crit}} = {0,4}$, {rotação com metalicidade \revtres{quase solar} ($[\mathrm{Fe/H}] = +0{,}02$, $Z \approx 0{,}015$)} e {rotação com alta metalicidade ($[\mathrm{Fe/H}] = +0{,}20$, $Z \approx 0{,}022$, ${\approx}1{,}6\times$ a metalicidade solar)}.
 
 Para estrelas de baixa massa, a metalicidade elevada reduz a taxa máxima de perda de massa em aproximadamente ${18,5}\%$. {Nesse regime, os ventos são governados por prescrições empíricas e pulsacionais que não dependem explicitamente de $Z$: a prescrição de \cite{reimers1975} (RGB) e a de \cite{bloecker1995} (TPAGB) nos modelos MIST, e a prescrição de \cite{deJager1988} (\textit{Dutch}) no \textit{inlist} MESA para ventos frios. Em contraste com a lei de \cite{Vink2001}, nenhuma dessas prescrições contém $Z$ como parâmetro direto de força do vento: a influência de $Z$ sobre $\dot{M}$ manifesta-se indiretamente, por meio de variações na opacidade e na estrutura estelar.}
 
@@ -1042,7 +1041,7 @@ Para a estrela mais massiva analisada, a alta metalicidade reduz a taxa máxima 
 
 \paragraph{{Efeito da Rotação}}
 
-A rotação atua como intensificadora dos ventos estelares, sobretudo {nas} fases em que a interação entre {achatamento rotacional e opacidade} se torna relevante. {Nos modelos MIST analisados, a taxa de rotação é inicializada em $v/v_\mathrm{crit}=0{,}40$ na ZAMS e evolui ao longo da sequência principal. A auditoria direta da coluna \texttt{surf\_avg\_v\_div\_v\_crit} nas trilhas rotacionais confirma esse comportamento para estrelas de $8$--$25\,\rm M_\odot$: a razão cai ligeiramente para ${\approx}0{,}39$ no início da SP (perda superficial de momento angular por ventos) e cresce até $0{,}46$--$0{,}57$ no TAMS, pois a expansão do envelope reduz $v_\mathrm{crit}=\sqrt{GM/R}$ mais rapidamente do que $v_\mathrm{rot}$ decresce. O valor $v/v_\mathrm{crit}=0{,}40$ deve ser entendido, portanto, como condição de contorno na ZAMS, não como parâmetro constante ao longo de toda a evolução.} Embora a rotação afete também a estrutura interna e o transporte de momento angular, sua influência direta sobre a perda de massa manifesta-se principalmente como modulação da taxa, sobrepondo-se aos efeitos primários de massa e luminosidade.
+A rotação atua como intensificadora dos ventos estelares, sobretudo {nas} fases em que a interação entre {achatamento rotacional e opacidade} se torna relevante. {Nos modelos MIST analisados, a taxa de rotação é inicializada em $v/v_\mathrm{crit}=0{,}40$ na ZAMS e evolui ao longo da sequência principal. A auditoria direta da coluna \texttt{surf\_avg\_v\_div\_v\_crit} nas trilhas rotacionais confirma esse comportamento para estrelas de $8$--$25\,\rm M_\odot$: a razão cai ligeiramente para ${\approx}0{,}39$ no início da SP (perda superficial de momento angular por ventos) e cresce até $0{,}46$--$0{,}57$ \revtres{na} TAMS, pois a expansão do envelope reduz $v_\mathrm{crit}=\sqrt{GM/R}$ mais rapidamente do que $v_\mathrm{rot}$ decresce. O valor $v/v_\mathrm{crit}=0{,}40$ deve ser entendido, portanto, como condição de contorno na ZAMS, não como parâmetro constante ao longo de toda a evolução.} Embora a rotação afete também a estrutura interna e o transporte de momento angular, sua influência direta sobre a perda de massa manifesta-se principalmente como modulação da taxa, sobrepondo-se aos efeitos primários de massa e luminosidade.
 
 \paragraph{{Taxa instantânea de perda e massa total ejetada}}
 
@@ -1051,7 +1050,7 @@ Os resultados {revelam} três regimes distintos:
 {(ii)} estrelas intermediárias passam por episódios intensos e concentrados de perda de massa;
 {(iii)} estrelas massivas perdem massa ao longo de grande parte da evolução, com múltiplos picos {distribuídos} temporalmente.
 
-A Figura~\ref{fig:PrincipaisPerdasxTempo} evidencia que a eficiência total de perda de massa (massa ejetada/massa inicial) ultrapassa $80\%$ para $5\,\rm M_{\odot}$, enquanto atinge cerca de $25\%$ para $25\,\rm M_{\odot}$. {Essa não-monotonicidade reflete a cobertura evolutiva das trilhas: a trilha de $5\,\rm M_{\odot}$ percorreu fases mais avançadas (incluindo as fases EAGB e TPAGB, \rev{nas quais} a perda de massa é intensa), enquanto a trilha de $25\,\rm M_{\odot}$ abrange estágios anteriores ao colapso do núcleo, com ventos relativamente menos eficientes nessas etapas.} Esses resultados mostram que a perda de massa não escala linearmente com a massa inicial, mas depende das propriedades estruturais e das fases evolutivas específicas de cada estrela.
+A Figura~\ref{fig:PrincipaisPerdasxTempo} evidencia que a eficiência total de perda de massa (massa ejetada/massa inicial) ultrapassa $80\%$ para $5\,\rm M_{\odot}$, enquanto atinge cerca de $25\%$ para $25\,\rm M_{\odot}$. {Essa \revtres{não monotonicidade} reflete a cobertura evolutiva das trilhas: a trilha de $5\,\rm M_{\odot}$ percorreu fases mais avançadas (incluindo as fases EAGB e TPAGB, \rev{nas quais} a perda de massa é intensa), enquanto a trilha de $25\,\rm M_{\odot}$ abrange estágios anteriores ao colapso do núcleo, com ventos relativamente menos eficientes nessas etapas.} Esses resultados mostram que a perda de massa não escala linearmente com a massa inicial, mas depende das propriedades estruturais e das fases evolutivas específicas de cada estrela.
 
 \section{Isócronas}
 
@@ -1062,7 +1061,7 @@ O Diagrama de Kiel ($\log$ g × $\log$ $T_{eff}$) constitui uma ferramenta compl
 \end{equation}
 permite inferir o raio estelar \revq{quando a massa é conhecida ou estimada}, fornecendo informações estruturais essenciais quando combinada com a temperatura efetiva \citep{Paxton2011, Langer2014}. 
 
-Diferentemente do Diagrama HR, que depende de luminosidade e portanto de distância, o Diagrama de Kiel utiliza grandezas obtidas diretamente por espectroscopia, tornando-o especialmente útil no estudo de populações distantes ou com incertezas de paralaxe.
+Diferentemente do Diagrama HR, que depende de luminosidade e, portanto, de distância, o Diagrama de Kiel utiliza grandezas obtidas diretamente por espectroscopia, tornando-o especialmente útil no estudo de populações distantes ou com incertezas de paralaxe.
     
 \begin{figure} 
     \centering
@@ -1106,7 +1105,7 @@ A aplicação prática deste diagrama inclui a determinação de idades de aglom
 
 A metalicidade é um dos parâmetros fundamentais que modulam a estrutura interna das estrelas, alterando opacidades, eficiências nucleares e a própria morfologia das isócronas. {Ela é frequentemente expressa pela quantidade $[\mathrm{Fe/H}] = \log_{10}(N_{\mathrm{Fe}}/N_{\mathrm{H}})_{\star} - \log_{10}(N_{\mathrm{Fe}}/N_{\mathrm{H}})_{\odot}$, isto é, o logaritmo da razão entre o número de átomos de ferro e de hidrogênio na estrela, comparado ao mesmo valor para o Sol. Por se tratar de uma escala logarítmica relativa, $[\mathrm{Fe/H}] = 0$ corresponde à metalicidade solar, valores negativos indicam estrelas mais pobres em metais que o Sol (por exemplo, $[\mathrm{Fe/H}] = -1$ corresponde a $1/10$ da abundância de ferro solar), e valores positivos indicam estrelas mais ricas em metais que o Sol (por exemplo, $[\mathrm{Fe/H}] = +0,5$ corresponde a cerca de $10^{0,5} \approx 3,16$ vezes a abundância solar).} Para uma mesma idade, variações em [Fe/H] deslocam sistematicamente as estrelas no plano $\log g$–$\log T_{\mathrm{eff}}$, o que nos permite estudar de forma comparativa populações estelares pertencentes a diferentes ambientes galácticos.
 
-A análise do efeito da metalicidade na evolução estelar ajuda a visualizar padrões na estrutura e desenvolvimento das estrelas em função da sua composição química, que vai além do hidrogênio e do hélio. A Figura \ref{fig:Kiel2-q4} apresenta isócronas para idade fixa de 4 \rev{Gyr} com quatro diferentes metalicidades: [Fe/H] = $-2$, $-1$, $0$ e $+{0,5}$, permitindo observar como a composição química influencia a posição das estrelas no Diagrama de Kiel.
+A análise do efeito da metalicidade na evolução estelar ajuda a visualizar padrões na estrutura e desenvolvimento das estrelas \revtres{em função} da sua composição química, que vai além do hidrogênio e do hélio. A Figura \ref{fig:Kiel2-q4} apresenta isócronas para idade fixa de 4 \rev{Gyr} com quatro diferentes metalicidades: [Fe/H] = $-2$, $-1$, $0$ e $+{0,5}$, permitindo observar como a composição química influencia a posição das estrelas no Diagrama de Kiel.
 
 \begin{figure}[!htbp] 
     \centering
@@ -1199,7 +1198,7 @@ Por fim, o transporte de energia no interior da estrela pode ocorrer por radiaç
 \begin{equation}
 \hspace{0.36\linewidth}\frac{dT}{dm} = -\frac{3 \kappa L}{64 \pi^2 a c r^4 T^3},
 \end{equation}
-cujo $\kappa$ é a opacidade do plasma estelar, $a$ é a constante de radiação e $c$ é a velocidade da luz.
+\revtres{em que} $\kappa$ é a opacidade do plasma estelar, $a$ é a constante de radiação e $c$ é a velocidade da luz.
 
 A integração numérica dessas equações, combinada com equações de estado apropriadas, tabelas de opacidade e redes de reações nucleares, permite determinar a estrutura interna da estrela e sua evolução ao longo do tempo. Códigos modernos de evolução estelar, como o \texttt{MESA} (\textit{Modules for Experiments in Stellar Astrophysics}), resolvem esse sistema incorporando uma descrição detalhada da física estelar \citep{Paxton2011}.
 
@@ -1213,7 +1212,7 @@ A integração numérica dessas equações, combinada com equações de estado a
 
 \subsection{Configuração Física do Modelo}
 
-A configuração utilizada no arquivo \texttt{inlist} (disponibilizado na seção \ref{appendix:A}) incluiu os seguintes parâmetros fundamentais:
+A configuração utilizada no arquivo \texttt{inlist} (disponibilizado no \revtres{Apêndice}~\ref{appendix:A}) incluiu os seguintes parâmetros fundamentais:
 
 \begin{itemize}
     \item Massa e composição inicial: $M_{\mathrm{ini}} = 50\,\rm M_{\odot}$, $Z={0,02}$\revtres{, $X \approx 0{,}70$ e $Y \approx 0{,}28$}.
@@ -1244,7 +1243,7 @@ A configuração utilizada no arquivo \texttt{inlist} (disponibilizado na seçã
     \item {Fator de escala dos ventos ($\textit{Vink\_scaling\_factor} =
 \textit{Dutch\_scaling\_factor} = 2{,}0$): este fator foi adotado na configuração
 original da simulação sem uma justificativa física documentada, constituindo uma
-escolha não-padrão que tende a superestimar a taxa de perda de massa. Os valores de
+escolha \revtres{não padrão} que tende a superestimar a taxa de perda de massa. Os valores de
 massa perdida reportados para esta estrela devem, portanto, ser interpretados como
 estimativas ilustrativas, provavelmente superiores às que seriam obtidas com as
 prescrições padrão (fator $1{,}0$).}
@@ -1373,7 +1372,7 @@ Durante toda a sequência principal, um núcleo convectivo extenso se mantém, c
 
 \revq{A linha da massa total mostra que} o envelope está sendo removido continuamente pelos ventos intensos\revq{, com a queda mais acentuada entre $t \approx 4{,}6$ e $5{,}0$~Myr}. Nas fases mais tardias do intervalo calculado, a estrutura interna torna-se mais complexa, \revq{com uma zona convectiva intermediária associada à queima em camada (${\approx}18$--$21\,\rm M_\odot$)} e fronteiras convectivas transitórias \revq{no núcleo de hélio}.
 
-Esse diagrama \revq{complementa} os diagramas HR \revq{e as} curvas de raio e de temperatura\revq{, ao mostrar as mudanças internas que acompanham a evolução da superfície}.
+\revtres{Esse diagrama complementa os diagramas HR e as curvas de raio e de temperatura, ao mostrar as mudanças internas que acompanham a evolução da superfície.}
 
 \subsection{Conclusão}
 As simulações conduzidas com o MESA permitem caracterizar de forma consistente a evolução de uma estrela massiva de $50\,{\rm M_{\odot}}$ \revtres{ao longo de $\approx 4{,}24$~Myr de evolução a partir da ZAMS, que cobrem a sequência principal e o início da fase pós-sequência principal}. O modelo discutido {nesta seção} sintetiza a visão contemporânea da evolução estelar, na qual a massa inicial estabelece o regime nuclear dominante, enquanto a composição química, a rotação e a perda de massa modulam as propriedades estruturais e o destino final da estrela. Essas conclusões são coerentes com resultados obtidos por códigos modernos de evolução estelar descritos na literatura.
@@ -1383,7 +1382,7 @@ O modelo captura adequadamente os principais mecanismos estruturais e nucleares 
 \begin{itemize}
     \item \rev{Perda de massa no modelo ilustrativo: com os fatores de escala dos ventos fixados em $2{,}0$, o modelo perde $23{,}58\,\mathrm{M}_\odot$, ou $47\%$ da massa inicial\revtres{, quase toda durante a sequência principal}. Esse valor é específico da configuração com ventos artificialmente intensificados.}
     
-    \item \rev{Expansão acentuada do envelope: o raio aumenta por um fator de aproximadamente 51 e alcança cerca de $497\,\mathrm{R}_\odot$ no último modelo calculado, comportamento compatível com o início da expansão pós sequência principal.}
+    \item \rev{Expansão acentuada do envelope: o raio aumenta por um fator de aproximadamente 51 e alcança cerca de $497\,\mathrm{R}_\odot$ no último modelo calculado, comportamento compatível com o início da expansão \revtres{pós-sequência} principal.}
     
     \item \rev{Aumento da luminosidade superficial: a luminosidade cresce \revq{ao longo de quase todo o intervalo calculado, com uma pequena queda temporária durante o episódio de perda de massa intensa}. Esse resultado reflete a resposta estrutural do modelo, mas não permite isolar a contribuição da taxa nuclear instantânea em relação à contração gravitacional, ao armazenamento térmico e ao transporte de energia.}
     
@@ -1420,7 +1419,7 @@ O modelo captura adequadamente os principais mecanismos estruturais e nucleares 
 
 \rev{Nem todos os núcleos naturais são formados pela evolução nuclear ordinária das estrelas. A nucleossíntese primordial, ocorrida nos primeiros minutos após o \textit{Big Bang}, foi responsável principalmente pela formação de hidrogênio, hélio, deutério e pequenas quantidades de lítio. Já a interação de raios cósmicos com núcleos presentes no meio interestelar contribui de forma importante para a produção de isótopos de lítio, berílio e boro \citep{Fields2011}.}
 
-\rev{Eventos explosivos também desempenham papel importante no enriquecimento químico. Supernovas termonucleares produzem grandes quantidades de isótopos do grupo do ferro, enquanto supernovas por colapso do núcleo combinam produtos das etapas de queima hidroestática com nucleossíntese explosiva \citep{Nomoto2013}. Outros mecanismos, como os processos p/$\gamma$, rp e $\nu$, além de explosões em novae, contribuem para a formação de determinados isótopos que não são produzidos de maneira eficiente pelos processos anteriores \citep{Arnould2003,Rauscher2002,Schatz2001,Jose1998}.}
+\rev{Eventos explosivos também desempenham papel importante no enriquecimento químico. Supernovas termonucleares produzem grandes quantidades de isótopos do grupo do ferro, enquanto supernovas por colapso do núcleo combinam produtos das etapas de queima \revtres{hidrostática} com nucleossíntese explosiva \citep{Nomoto2013}. Outros mecanismos, como os processos p/$\gamma$, rp e $\nu$, além de explosões em novae, contribuem para a formação de determinados isótopos que não são produzidos de maneira eficiente pelos processos anteriores \citep{Arnould2003,Rauscher2002,Schatz2001,Jose1998}.}
 
 \rev{A Tabela~\ref{tab:sintese_nucleossintese} resume os principais grupos de processos discutidos nesta seção. Os produtos indicados são representativos e não devem ser interpretados como uma correspondência exclusiva entre processo, elemento químico e ambiente astrofísico.}
 
@@ -1702,7 +1701,7 @@ p{1.2cm}
 
 {Este trabalho propôs uma síntese didático-computacional da evolução estelar, combinando dois tipos de recursos: (i) trilhas evolutivas e isócronas públicas do projeto MIST \citep{dotter2016}, utilizadas para construir diagramas HR e de Kiel com e sem rotação, bem como para analisar temporalmente parâmetros estruturais e nucleares de estrelas entre $0{,}5$ e $25\,\rm M_{\odot}$; e (ii) uma simulação própria no código \texttt{MESA} (versão r23.05.1) para uma estrela de $50\,\rm M_{\odot}$ com ventos prescritos pelos esquemas \textit{Vink} e \textit{Dutch}. O objetivo não foi produzir resultados astrofísicos inéditos, mas integrar, em um único estudo guiado por dados quantitativos, o ciclo de vida estelar desde a sequência principal até as fases evolutivas avançadas, incluindo nucleossíntese, para uso como material de apoio no ensino de Física e Astronomia.}
 
-{Os resultados obtidos com as trilhas MIST confirmaram tendências físicas robustas. Nos diagramas HR, a forte dependência da luminosidade e da temperatura efetiva com a massa inicial foi diretamente visualizada: estrelas de baixa massa permanecem próximas à sequência principal por escalas de tempo comparáveis ou superiores à idade do Universo, enquanto estrelas massivas evoluem rapidamente para fases de supergigante. A análise temporal dos processos nucleares confirmou os regimes esperados: a cadeia pp domina em estrelas de massa solar, o ciclo CNO prevalece desde o ZAMS em estrelas de ${\gtrsim}1{,}5$--$2\,\rm M_{\odot}$, e o processo triplo-$\alpha$ fica ativo após o esgotamento do hidrogênio central — com o pico máximo de $5\,\rm M_{\odot}$ ocorrendo nos pulsos térmicos da fase TPAGB (${\sim}115{,}6$ Myr), não durante a queima central de hélio. A densidade central cresce desde ${\sim}80$\,g\,cm$^{-3}$ na ZAMS de estrelas solares até ${\sim}1{,}25\times10^7$\,g\,cm$^{-3}$ nos pulsos térmicos de $5\,\rm M_{\odot}$. As isócronas evidenciaram o deslocamento do ponto de \textit{turn-off} com a idade e o efeito da metalicidade sobre a posição da sequência principal no diagrama de Kiel. \revtres{A simulação MESA, iniciada na ZAMS, cobriu toda a sequência principal e o início da expansão do envelope ($\Delta t \approx 4{,}24$~Myr): o modelo perdeu $\approx 47\%$ da massa inicial, quase toda ainda durante a sequência principal\revq{; cerca de $40\%$ dessa perda ocorreu} em um episódio \revq{de ${\approx}0{,}4$~Myr} associado ao salto de biestabilidade da prescrição de Vink.}}
+{Os resultados obtidos com as trilhas MIST confirmaram tendências físicas robustas. Nos diagramas HR, a forte dependência da luminosidade e da temperatura efetiva com a massa inicial foi diretamente visualizada: estrelas de baixa massa permanecem próximas à sequência principal por escalas de tempo comparáveis ou superiores à idade do Universo, enquanto estrelas massivas evoluem rapidamente para fases de supergigante. A análise temporal dos processos nucleares confirmou os regimes esperados: a cadeia pp domina em estrelas de massa solar, o ciclo CNO prevalece desde \revtres{a} ZAMS em estrelas de ${\gtrsim}1{,}5$--$2\,\rm M_{\odot}$, e o processo triplo-$\alpha$ fica ativo após o esgotamento do hidrogênio central — com o pico máximo de $5\,\rm M_{\odot}$ ocorrendo nos pulsos térmicos da fase TPAGB (${\sim}115{,}6$ Myr), não durante a queima central de hélio. A densidade central cresce desde ${\sim}80$\,g\,cm$^{-3}$ na ZAMS de estrelas solares até ${\sim}1{,}25\times10^7$\,g\,cm$^{-3}$ nos pulsos térmicos de $5\,\rm M_{\odot}$. As isócronas evidenciaram o deslocamento do ponto de \textit{turn-off} com a idade e o efeito da metalicidade sobre a posição da sequência principal no diagrama de Kiel. \revtres{A simulação MESA, iniciada na ZAMS, cobriu toda a sequência principal e o início da expansão do envelope ($\Delta t \approx 4{,}24$~Myr): o modelo perdeu $\approx 47\%$ da massa inicial, quase toda ainda durante a sequência principal\revq{; cerca de $40\%$ dessa perda ocorreu} em um episódio \revq{de ${\approx}0{,}4$~Myr} associado ao salto de biestabilidade da prescrição de Vink.}}
 
 {Algumas limitações devem ser consideradas na interpretação dos resultados. As trajetórias evolutivas analisadas foram obtidas a partir da grade MIST e, portanto, dependem das hipóteses físicas, prescrições de perda de massa, critérios de mistura e demais parâmetros adotados nesses modelos. As análises temporais e as trilhas de referência foram realizadas sem rotação, enquanto os efeitos rotacionais foram examinados separadamente por meio de modelos com condição inicial \(v/v_{\mathrm{crit}}=0{,}40\); portanto, a rotação não foi tratada de forma uniforme em todas as análises. \revq{Além disso, a grade MIST não inclui rotação para $M \leq 1{,}2\,\rm M_\odot$, de modo que seu efeito em baixas massas não foi avaliado.} A simulação MESA de \(50\,\rm M_\odot\) também não inclui rotação. O filtro temporal de idades superiores a \(10^6\) anos remove apenas as fases mais iniciais da pré-sequência principal, mas não corresponde a uma seleção direta por estágio evolutivo. Como consequência, parte da evolução pré-ZAMS permanece representada nas curvas de estrelas de baixa massa. A cobertura temporal das trilhas não é uniforme para todas as massas, pois algumas sequências não alcançam as mesmas fases evolutivas finais dentro da grade considerada. Dessa forma, as comparações devem ser interpretadas dentro do intervalo de massas, metalicidades, idades e fases efetivamente coberto pelos modelos. Por fim, o caráter predominantemente didático e comparativo deste trabalho não contempla uma análise sistemática das incertezas numéricas e teóricas associadas às diferentes prescrições de evolução estelar.}
 
@@ -1718,7 +1717,7 @@ Este trabalho foi desenvolvido no âmbito do Programa de Pós-Graduação em Fí
 
 \section*{\rev{Declaração sobre o uso de inteligência artificial}}
 
-\rev{A ferramenta de inteligência artificial ChatGPT, desenvolvida pela OpenAI, foi utilizada como apoio à revisão linguística e à organização textual do manuscrito. Todo o conteúdo final foi revisado pelos autores, que assumem integral responsabilidade pelas informações, interpretações e conclusões apresentadas.}
+\revtres{As ferramentas de inteligência artificial ChatGPT (OpenAI) e Claude (Anthropic) foram utilizadas como apoio à revisão linguística e à organização textual do manuscrito e, durante as revisões, à conferência de valores e à preparação de códigos e figuras.} \rev{Todo o conteúdo final foi revisado pelos autores, que assumem integral responsabilidade pelas informações, interpretações e conclusões apresentadas.}
     
 \FloatBarrier
 \clearpage
@@ -1730,13 +1729,13 @@ A. Dotter, The Astrophysical Journal Supplement Series \textbf{222}, 8 (2016).
 
 
 \bibitem{mckinney2010}
-W. McKinney, em: \textit{Proceedings of the 9th Python in Science Conference} (Austin, 2010), p. 51--56.
+W. McKinney, em: \textit{Proceedings of the 9th Python in Science Conference} (Austin, 2010), p. 56--61.
 
 \bibitem{harris2020array}
 C.R. Harris, K.J. Millman, S.J. van der Walt, R. Gommers, P. Virtanen, D. Cournapeau, E. Wieser, J. Taylor, S. Berg, N.J. Smith et al., Nature \textbf{585}, 357 (2020).
 
-\bibitem{bokeh2018}
-Bokeh Development Team, Bokeh: Python library for interactive visualization, disponível em: \url{https://bokeh.pydata.org}, acessado em 01/09/2026.
+\bibitem{hunter2007}
+J.D. Hunter, Computing in Science \& Engineering \textbf{9}, 90 (2007).
 
 \bibitem{Choi2016}
 J. Choi, A. Dotter, C. Conroy, M. Cantiello, B. Paxton e B.D. Johnson, The Astrophysical Journal \textbf{823}, 102 (2016).
@@ -1827,7 +1826,7 @@ A. Heger, C.L. Fryer, S.E. Woosley, N. Langer e D.H. Hartmann, The Astrophysical
 T. Sukhbold, T. Ertl, S.E. Woosley, J.M. Brown e H.-T. Janka, The Astrophysical Journal \textbf{821}, 38 (2016).
 
 \bibitem{Griffiths2025}
-A. Griffiths, M.-A. Aloy, R. Hirschi, M. Reichert, M. Obergaulinger, E.E. Whitehead, S. Martinet, L. Sciarini, S. Ekstrom e G. Meynet, Astronomy \& Astrophysics \textbf{693}, A93 (2025).
+A. Griffiths, M.-\'A. Aloy, R. Hirschi, M. Reichert, M. Obergaulinger, E.E. Whitehead, S. Martinet, L. Sciarini, S. Ekstr\"om e G. Meynet, Astronomy \& Astrophysics \textbf{693}, A93 (2025).
 
 \bibitem{Woosley1995}
 S.E. Woosley e T.A. Weaver, The Astrophysical Journal Supplement Series \textbf{101}, 181 (1995).
@@ -1863,7 +1862,7 @@ T. Rauscher, A. Heger, R.D. Hoffman e S.E. Woosley, The Astrophysical Journal \t
 H. Schatz, A. Aprahamian, V. Barnard, L. Bildsten, A. Cumming, M. Ouellette, T. Rauscher, F.-K. Thielemann e M. Wiescher, Physical Review Letters \textbf{86}, 3471 (2001).
 
 \bibitem{Jose1998}
-J. Jose e M. Hernanz, The Astrophysical Journal \textbf{494}, 680 (1998).
+J. Jos\'e e M. Hernanz, The Astrophysical Journal \textbf{494}, 680 (1998).
 
 \bibitem{Hunt2023}
 E.L. Hunt e S. Reffert, Astronomy \& Astrophysics \textbf{673}, A114 (2023).
@@ -1941,7 +1940,7 @@ Nesta seção, disponibilizamos o conteúdo do arquivo \texttt{inlist} usado na 
 /
 \end{verbatim}
 
-{O \texttt{inlist} apresentado neste apêndice, em conjunto com a descrição metodológica da \revtres{Seção~\ref{sec:mesa}}, permite reproduzir a configuração da simulação MESA utilizada neste trabalho. Para ampliar a transparência e a reprodutibilidade do estudo, disponibilizamos no repositório computacional associado ao artigo os códigos de pós-processamento em Python, os notebooks de análise, os arquivos \texttt{inlist} selecionados, o arquivo \texttt{history.data}, as figuras geradas e instruções detalhadas para configuração e execução do ambiente computacional: \url{https://github.com/magcosmo/stellar-structure-evolution-rbef}. Os arquivos completos das trilhas e isócronas MIST não são redistribuídos no repositório e devem ser obtidos a partir do projeto oficial MIST. \revq{O diagrama de Kippenhahn (Figura~\ref{fig:diagKippenham}) é construído apenas com o \texttt{history.data}, por meio do \textit{script} \texttt{kippenhahn\_history.py}. O arquivo \texttt{profiles.index} e os arquivos \texttt{profile*.data}, não utilizados nas figuras, não são disponibilizados.} As instruções presentes no repositório descrevem a estrutura esperada dos diretórios e a configuração dos caminhos para esses dados externos. Assim, a reprodução integral das análises requer a instalação das dependências indicadas e a obtenção prévia dos arquivos MIST \revq{necessários}.}
+{O \texttt{inlist} apresentado neste apêndice, em conjunto com a descrição metodológica da \revtres{Seção~\ref{sec:mesa}}, permite reproduzir a configuração da simulação MESA utilizada neste trabalho. Para ampliar a transparência e a reprodutibilidade do estudo, disponibilizamos no repositório computacional associado ao artigo os códigos de pós-processamento em Python, \revtres{o notebook de análise}, os arquivos \texttt{inlist} selecionados, o arquivo \texttt{history.data}, as figuras geradas e instruções detalhadas para configuração e execução do ambiente computacional: \url{https://github.com/magcosmo/stellar-structure-evolution-rbef}. Os arquivos completos das trilhas e isócronas MIST não são redistribuídos no repositório e devem ser obtidos a partir do projeto oficial MIST. \revq{O diagrama de Kippenhahn (Figura~\ref{fig:diagKippenham}) é construído apenas com o \texttt{history.data}, por meio do \textit{script} \texttt{kippenhahn\_history.py}. O arquivo \texttt{profiles.index} e os arquivos \texttt{profile*.data}, não utilizados nas figuras, não são disponibilizados.} As instruções presentes no repositório descrevem a estrutura esperada dos diretórios e a configuração dos caminhos para esses dados externos. Assim, a reprodução integral das análises requer a instalação das dependências indicadas e a obtenção prévia dos arquivos MIST \revq{necessários}.}
 
 
 

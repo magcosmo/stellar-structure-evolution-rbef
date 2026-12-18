@@ -28,7 +28,7 @@ The correspondence between article figures, files, and inputs is in [`docs/figur
 
 ## Data: obtained from MIST or produced by the authors
 
-- **Obtained from the [MIST website](https://mist.science/), not redistributed here:** the MIST v1.2 evolutionary tracks (`.eep`) and isochrones (`.iso`) used in Figures 1–23. [`data/README.md`](data/README.md) lists the grids and explains how to organize them.
+- **Obtained from the [MIST v1.2 website](https://waps.cfa.harvard.edu/MIST/), not redistributed here:** the MIST v1.2 evolutionary tracks (`.eep`) and isochrones (`.iso`) used in Figures 1–23. [`data/README.md`](data/README.md) lists the grids and explains how to organize them.
 - **Produced by the authors, in this repository:** the analysis code, notebook, and scripts; the inlists and `history.data` of the 50-solar-mass MESA run; and the figures.
 
 ## Installation

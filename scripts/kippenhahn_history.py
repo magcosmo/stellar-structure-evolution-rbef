@@ -156,9 +156,12 @@ def make_figure(history: Path, output: Path) -> Path:
     t_since_tams_kyr = (h["star_age"] - h["star_age"][i_tams]) / 1e3
     burn, conv = burning_regions(h, msun_g), convective_zones(h)
 
+    # fixed settings, so that the figure does not depend on the local Matplotlib configuration
     plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8, "axes.labelsize": 9,
                          "axes.titlesize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8,
-                         "legend.fontsize": 8, "hatch.linewidth": 1.0, "pdf.fonttype": 42})
+                         "legend.fontsize": 8, "hatch.linewidth": 1.0, "pdf.fonttype": 42,
+                         "mathtext.fontset": "dejavusans", "text.hinting": "no_hinting",
+                         "figure.dpi": 200})
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(3.5, 5.3))
 
     every = np.ones_like(t_myr, dtype=bool)

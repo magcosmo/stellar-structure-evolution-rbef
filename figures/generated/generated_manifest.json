@@ -4,27 +4,27 @@
     "sha256": "7a31f0784050d1a6a8b6ff652bf6481f7db730b9a78c88793462e086f40cba81"
   },
   "mesa_evolution_timeline_50msun.pdf": {
-    "bytes": 15983,
-    "sha256": "c9863ad034bdbe42302ef96aa47fd1ebd325bf9b89b4f5e1fd6c38fa3b3fd3d3"
+    "bytes": 15461,
+    "sha256": "705f870fdd712ead8aa2af66a9ce1e555e23d5393b08add56fff59bdedc883a2"
   },
   "mesa_hr_diagram_50msun.pdf": {
-    "bytes": 14090,
-    "sha256": "22b4a7962cfb0515d16e07cfa75ff991d7546fb07e51068f6942e9df4048d63f"
+    "bytes": 13578,
+    "sha256": "7c956410f3e8dcd86962cd9fb6a13598814dc61727fe47711768ac904c8d9bdc"
   },
   "mesa_luminosity_evolution_50msun.pdf": {
-    "bytes": 14310,
-    "sha256": "7063debf487b1fcab3f53a070b006ccf197324b8aa1e0b27ce2e2afc7d4e0b1d"
+    "bytes": 13814,
+    "sha256": "29b67e27dad61d81b10b91a2da9933e2bec9b44a2d1577b939f9c02af68b9179"
   },
   "mesa_mass_evolution_50msun.pdf": {
-    "bytes": 13023,
-    "sha256": "e839a903256c117f9b3213dd33b65087d02f997ddd8afaacd761de64fc51b4a5"
+    "bytes": 12316,
+    "sha256": "7bed1f08128f77c7fb08c46d9e12e16c11a6d8f8fffa2c80aa47d8bfb0bdc748"
   },
   "mesa_radius_evolution_50msun.pdf": {
-    "bytes": 12997,
-    "sha256": "dd9ce73ced253cb82312949e71839a4258586821e431fa6e16258936d26530c7"
+    "bytes": 12328,
+    "sha256": "439e1d8a71f76976a03de0ed437ce86fc292757b7fc4feba35cfdc9c30ea7f90"
   },
   "mesa_temperature_evolution_50msun.pdf": {
-    "bytes": 13654,
-    "sha256": "57267250812989825324df87636e797a660c5ec2a8e032ee90a4c98771063649"
+    "bytes": 13123,
+    "sha256": "fafb7975bbe9c6215f22234cea70f41f22fbaa25aecb99da53f841e5db04753f"
   }
 }

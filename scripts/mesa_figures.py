@@ -61,6 +61,12 @@ def figure_functions(data: np.ndarray) -> dict:
     return namespace
 
 
+# Fixed Matplotlib settings, so that the figures do not depend on the local
+# Matplotlib configuration (default font, hinting, screen resolution).
+FIXED_RC = {"font.family": "DejaVu Sans", "font.size": 10.0, "mathtext.fontset": "dejavusans",
+            "text.hinting": "no_hinting", "figure.dpi": 200, "pdf.fonttype": 3}
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     env_logs = os.environ.get("STELLAR_RBEF_MESA_DATA")
@@ -75,6 +81,7 @@ def main() -> int:
     data = np.genfromtxt(history, skip_header=5, names=True)
     namespace = figure_functions(data)
     args.output_dir.mkdir(parents=True, exist_ok=True)
+    plt.rcParams.update(FIXED_RC)
     for function, filename in FIGURES.items():
         fig, _ = namespace[function]().render()
         # no creation date in the PDF, so that repeated runs give identical files

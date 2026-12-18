@@ -1,6 +1,6 @@
 # External stellar-model data
 
-Complete MIST tracks and isochrones are not distributed in this Git repository. Obtain the required products from the official [MIST project website](https://mist.science/) and organize them outside the repository. The repository does not download data automatically.
+Complete MIST tracks and isochrones are not distributed in this Git repository. Obtain the required products from the official [MIST v1.2 website](https://waps.cfa.harvard.edu/MIST/) and organize them outside the repository. The repository does not download data automatically.
 
 `STELLAR_RBEF_MIST_DATA` must point to a root with this layout:
 
